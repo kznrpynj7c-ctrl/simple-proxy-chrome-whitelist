@@ -6,6 +6,9 @@ const hostnameInput = document.getElementById("hostname");
 const addButton = document.getElementById("add");
 const hostsList = document.getElementById("proxy-hosts");
 const saveButton = document.getElementById("save");
+const proxyHostInput = document.getElementById("proxy-host");
+const proxyPortInput = document.getElementById("proxy-port");
+const saveProxyButton = document.getElementById("save-proxy");
 
 let proxyEnabled = false;
 let proxyAllowList = [];
@@ -53,6 +56,9 @@ function setBusy(value) {
   button.disabled = value;
   addButton.disabled = value;
   saveButton.disabled = value;
+  proxyHostInput.disabled = value;
+  proxyPortInput.disabled = value;
+  saveProxyButton.disabled = value;
   hostnameInput.disabled = value;
   renderProxyHosts();
 }
@@ -141,16 +147,37 @@ saveButton.addEventListener("click", async () => {
   }
 });
 
+saveProxyButton.addEventListener("click", async () => {
+  setBusy(true);
+
+  try {
+    await sendBackgroundMessage({
+      action: "saveProxyConfig",
+      proxyHost: proxyHostInput.value,
+      proxyPort: proxyPortInput.value
+    });
+    feedback.textContent = "Proxy address and port saved.";
+  } catch (error) {
+    feedback.textContent = `Error: ${error.message}`;
+  } finally {
+    setBusy(false);
+  }
+});
+
 async function initialize() {
   try {
     const {
       proxyEnabled: storedProxyEnabled = false,
       proxyAllowList: storedAllowList,
-      proxyBypassList: legacyBypassList
+      proxyBypassList: legacyBypassList,
+      proxyHost = "192.168.0.126",
+      proxyPort = 8888
     } = await chrome.storage.local.get([
       "proxyEnabled",
       "proxyAllowList",
-      "proxyBypassList"
+      "proxyBypassList",
+      "proxyHost",
+      "proxyPort"
     ]);
 
     let savedAllowList = storedAllowList;
@@ -178,6 +205,8 @@ async function initialize() {
       return normalized;
     }))].sort();
     proxyEnabled = storedProxyEnabled;
+    proxyHostInput.value = proxyHost;
+    proxyPortInput.value = proxyPort;
     updateStatus();
     if (storedAllowList === undefined && legacyBypassList !== undefined) {
       await sendBackgroundMessage({

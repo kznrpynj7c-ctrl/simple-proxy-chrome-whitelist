@@ -9,7 +9,7 @@ A lightweight Chrome/Chromium extension for quickly enabling or disabling a cust
 - The allow-list supports exact hostnames such as `example.com` and wildcard subdomains such as `*.example.com`.
 - Settings are stored locally in Chrome.
 
-The extension currently sends matching traffic to `192.168.0.126:8888`.
+Matching traffic is sent to the proxy address and port configured in the popup. The initial address is `192.168.0.126:8888`.
 
 ## Installation
 
@@ -22,10 +22,8 @@ The extension currently sends matching traffic to `192.168.0.126:8888`.
 
 1. Click the Proxy Toggle extension icon.
 2. Add the hostnames that should use the proxy, then click **Save host list**.
-3. Click **Turn ON** to enable proxy routing or **Turn OFF** to disable it.
+3. Optionally change the proxy address and port at the bottom of the popup, then click **Save proxy settings**.
+4. Click **Turn ON** to enable proxy routing or **Turn OFF** to disable it.
 
 The toolbar badge shows `ON` or `OFF`, and the selected hostname list is restored when Chrome starts.
 
-## Changing the proxy address
-
-Edit `PROXY_HOST` and `PROXY_PORT` at the top of `background.js`, then reload the extension from `chrome://extensions`.
