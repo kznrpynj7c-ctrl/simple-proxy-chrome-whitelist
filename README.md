@@ -2,6 +2,10 @@
 
 A lightweight Chrome/Chromium extension for quickly enabling or disabling a custom HTTP proxy. It also lets you choose which hostnames should use the proxy.
 
+# WHY
+
+When you have gluetun or similiar its very nice to be able to specify which sites should be used with VPN
+
 ## How it works
 
 - When the proxy is **off**, Chrome connects directly to websites.
