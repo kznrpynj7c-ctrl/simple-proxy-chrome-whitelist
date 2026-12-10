@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 260px;
+      padding: 15px;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: #1f2937;
+    }
+
+    button {
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.6;
+    }
+
+    #toggle, #save {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+    }
+
+    .on { background: #16a34a; }
+    .off { background: #dc2626; }
+    #save { background: #2563eb; }
+
+    #status {
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    #feedback {
+      min-height: 18px;
+      margin: 8px 0;
+      font-size: 12px;
+      color: #b91c1c;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 6px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    #add-form {
+      display: flex;
+      gap: 6px;
+    }
+
+    #hostname {
+      flex: 1;
+      min-width: 0;
+      padding: 8px;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+    }
+
+    #add {
+      padding: 0 12px;
+      background: #374151;
+      font-size: 13px;
+    }
+
+    #proxy-hosts {
+      margin: 8px 0 12px;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+
+    #proxy-hosts li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+    }
+
+    .remove {
+      flex: none;
+      padding: 4px 8px;
+      background: #6b7280;
+      font-size: 12px;
+    }
+
+    #help {
+      margin: 0 0 12px;
+      color: #4b5563;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <h3>Custom Proxy</h3>
+  <div id="status">Loading...</div>
+  <button id="toggle" disabled>Loading...</button>
+  <div id="feedback" role="status" aria-live="polite"></div>
+
+  <label for="hostname">Hostnames to route through the proxy</label>
+  <form id="add-form">
+    <input id="hostname" type="text" placeholder="example.com or *.example.com" autocomplete="off">
+    <button id="add" type="submit" disabled>Add</button>
+  </form>
+  <p id="help">Only listed hosts use the proxy; all others connect directly. Use <code>*.example.com</code> for subdomains, and add <code>example.com</code> separately for the root. An empty list sends all traffic direct.</p>
+  <ul id="proxy-hosts"></ul>
+  <button id="save" disabled>Save host list</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
