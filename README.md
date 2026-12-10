@@ -1,4 +1,4 @@
-# Chrome Proxy Switcher
+# Chrome Proxy Whitelister
 
 A lightweight Chrome/Chromium extension for quickly enabling or disabling a custom HTTP proxy. It also lets you choose which hostnames should use the proxy.
 
